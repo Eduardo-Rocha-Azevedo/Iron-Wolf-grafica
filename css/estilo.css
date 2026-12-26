@@ -259,7 +259,29 @@ p.centro {
   z-index: 30;
   box-shadow: 0 6px 20px #0004;
 }
-
+/* Frases da galeria */
+.legenda b {
+  font-size: 1.45rem;
+}
+.frases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.frases li {
+  display: grid;
+  place-content: center;
+  padding: 1.25rem 1rem;
+  border: 1px solid #d4af3766;
+  border-top: 4px solid var(--dourado);
+  border-radius: 12px;
+  background: #ffffff0f;
+  text-align: center;
+  text-wrap: balance;
+}
 /* Produtos */
 dl {
   display: grid;
@@ -289,10 +311,11 @@ dd {
 dd img,
 .galeria img,
 .destaques img {
-  display: block;
+    display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 6px;
   border-radius: 12px;
   background: var(--soft);
 }

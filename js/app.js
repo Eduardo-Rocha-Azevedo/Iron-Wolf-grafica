@@ -19,30 +19,30 @@ const ADESIVOS = {
 
 // Outros itens: lote = quantidade que o preço cobre
 const PRECOS = {
-  "Cartões de Visita": { lote: 100, preco: { "Simples": 28, "Laminação Brilho": 38.90, "Laminação Holográfica": 44.90 } },
+  "Cartões de Visita": { lote: 50, preco: { "Simples": 28, "Laminação Brilho": 38.90, "Laminação Holográfica": 44.90 } },
   "Comandas": { lote: 1, unidade: "blocos", preco: { "Bloco colado": 8, "Numerado": 10 } },
   "Encadernação": { lote: 1, preco: { "Espiral": 8, "Capa dura": 18 } },
   "Etiquetas": { lote: 50, preco: 17.90 },
-  "Etiqueta Escolar": { lote: 50, preco: 19.90 },
+  " Kit Etiqueta Escolar": { lote: 50, preco: 2600 },
   "Panfletos": { lote: 100, preco: { "Papel Monolúcido 90g": 24.90, "Papel Offset 75g": 19.90 } },
   "Receituário": { lote: 1, unidade: "blocos A5", preco: 20 },
   "Xerox": { lote: 1, unidade: "páginas", preco: { "Preto e branco": 0.50, "Colorido": 2 } }
 };
 
 const ACABAMENTOS = {
-  "Adesivos": ["Brilho", "Fosco"],
+  "Adesivos": ["Brilho", "Holográfico"],
   "Cartões de Visita": ["Simples", "Laminação Brilho", "Laminação Holográfica"],
   "Comandas": ["Bloco colado", "Numerado"],
   "Encadernação": ["Espiral", "Capa dura"],
   "Etiquetas": ["Brilho", "Fosco"],
-  "Etiqueta Escolar": ["Brilho", "Plastificada"],
+  "Etiqueta Escolar": ["Brilho"],
   "Panfletos": ["Papel Monolúcido 90g", "Papel Offset 75g"],
   "Receituário": ["Bloco colado"],
   "Xerox": ["Preto e branco", "Colorido"]
 };
 
 const FOTOS = {
-  "Adesivos": "adesivos", "Cartões de Visita": "cartoes", "Comandas": "comandas",
+  "Adesivos": "adesivos", "Cartões de Visita": "cartao", "Comandas": "comanda",
   "Encadernação": "encadernacao", "Etiquetas": "etiquetas", "Etiqueta Escolar": "etiqueta-escolar",
   "Panfletos": "panfletos", "Receituário": "receituario", "Xerox": "xerox"
 };
@@ -134,7 +134,7 @@ if ($("produto")) {
   const foto = document.querySelector("#produto img");
   if (FOTOS[nome]) {
     titulo.textContent = nome;
-    foto.src = `img/${FOTOS[nome]}.jpg`;
+    foto.src = `img/${FOTOS[nome]}.png`;
     foto.alt = nome;
   } else {
     titulo.textContent = "Produto não encontrado";
