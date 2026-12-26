@@ -182,37 +182,6 @@ p.centro {
   padding: 1rem 2rem;
   box-shadow: 0 8px 24px var(--ciano);
 }
-.inks {
-  position: relative;
-  aspect-ratio: 1;
-  width: 100%;
-  max-width: 22rem;
-  margin: auto;
-}
-.inks i {
-  position: absolute;
-  width: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  opacity: 0.75;
-}
-.inks i:nth-child(1) {
-  background: var(--ciano);
-  left: 0;
-  top: 5%;
-}
-.inks i:nth-child(2) {
-  background: var(--magenta);
-  right: 0;
-  top: 5%;
-}
-.inks i:nth-child(3) {
-  background: var(--yellow);
-  left: 19%;
-  bottom: 0;
-}
-
 .destaques {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
