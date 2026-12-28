@@ -1,6 +1,6 @@
 :root {
   --chumbo: #423f40;
-  --dourado: #d4af37; /* tom aproximado */
+  --dourado: #ffc837; /* tom aproximado */
   --azul: #06162e;
   --bg: #fff;
   --soft: #f5f4f4;
@@ -16,6 +16,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 body {
   margin: 0;
@@ -41,6 +42,8 @@ section {
 
 /* Topo e rodapé */
 header {
+  position: sticky;
+  top: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -57,6 +60,15 @@ header b {
 }
 header :focus-visible {
   outline-color: #fff;
+}
+
+header {
+  transition: background-color 0.3s;
+}
+header.rolou {
+  background: rgb(6 22 46 / 70%); /* o seu azul, com 70% de opacidade */
+  backdrop-filter: blur(6px);
+  border-bottom-color: var(--dourado / 65%);
 }
 footer {
   padding: 1.25rem 1.25rem 5rem;
@@ -124,8 +136,7 @@ p.centro {
 
 /* Menu sanduíche */
 .menu {
-  position: fixed;
-    right: 1rem;
+  position: relative;
   z-index: 50;
 }
 .menu summary {
@@ -180,8 +191,9 @@ p.centro {
 }
 .hero .btn {
   padding: 1rem 2rem;
-  box-shadow: 0 8px 24px var(--ciano);
+  box-shadow: 0 8px 24px var(--dourado);
 }
+
 .destaques {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
@@ -237,7 +249,7 @@ p.centro {
   transition: transform 0.25s;
 }
 .galeria img:hover {
-  transform: scale(1.03);
+  transform: scale(1.05);
 }
 
 .colunas {
@@ -259,29 +271,7 @@ p.centro {
   z-index: 30;
   box-shadow: 0 6px 20px #0004;
 }
-/* Frases da galeria */
-.legenda b {
-  font-size: 1.45rem;
-}
-.frases {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 1rem;
-  margin: 0 0 2.5rem;
-  padding: 0;
-  list-style: none;
-}
-.frases li {
-  display: grid;
-  place-content: center;
-  padding: 1.25rem 1rem;
-  border: 1px solid #d4af3766;
-  border-top: 4px solid var(--dourado);
-  border-radius: 12px;
-  background: #ffffff0f;
-  text-align: center;
-  text-wrap: balance;
-}
+
 /* Produtos */
 dl {
   display: grid;
@@ -311,11 +301,10 @@ dd {
 dd img,
 .galeria img,
 .destaques img {
-    display: block;
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
-  padding: 6px;
+  object-fit: cover;
   border-radius: 12px;
   background: var(--soft);
 }
@@ -425,4 +414,76 @@ textarea {
     grid-column: 1;
     grid-row: auto;
   }
+}
+
+/* Galeria de criações */
+#trabalhos {
+  max-width: none;
+  padding: 4rem max(1.25rem, calc((100% - 66rem) / 2));
+  background: radial-gradient(circle at 20% 0%, #16345f, var(--azul) 70%);
+  color: #fff;
+}
+#trabalhos h2 {
+  margin-bottom: 0.8rem;
+  color: var(--dourado);
+  text-wrap: balance;
+}
+.legenda {
+  margin: 0 0 2.5rem;
+  text-align: center;
+  font-size: 1.2rem;
+}
+#trabalhos .galeria img {
+  border: 3px solid var(--dourado);
+  box-shadow: 0 12px 30px #0006;
+}
+@media (prefers-reduced-motion: reduce) {
+  .galeria img {
+    transition: none;
+  }
+}
+
+/* Frases da galeria */
+.legenda b {
+  font-size: 1.45rem;
+}
+.frases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.frases li {
+  display: grid;
+  place-content: center;
+  padding: 1.25rem 1rem;
+  border: 1px solid #d4af3766;
+  border-top: 4px solid var(--dourado);
+  border-radius: 12px;
+  background: #ffffff0f;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Seu pedido: cartões com miniatura */
+#lista { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .8rem; }
+#lista li.item {
+  display: grid; grid-template-columns: 72px 1fr auto; gap: .9rem; align-items: center;
+  padding: .8rem; background: #fff; color: #1b1f2a;
+  border: 1px solid #e3e3e3; border-left: 5px solid #d4af37; border-radius: 14px;
+  box-shadow: 0 4px 14px #0000001a;
+}
+#lista .item img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+#lista .item div { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
+#lista .item span { font-size: .85rem; color: #5b6070; }
+#lista .item strong { color: #1b1f2a; font-size: 1.05rem; }
+#lista .item button {
+  width: 2.2rem; height: 2.2rem; margin: 0; padding: 0; cursor: pointer;
+  border: 0; border-radius: 50%; background: #fdeaea; color: #b42318;
+}
+#lista li.total {
+  padding: 1rem; border-radius: 14px; background: #1b1f2a; color: #fff;
+  text-align: center; font-weight: 700;
 }

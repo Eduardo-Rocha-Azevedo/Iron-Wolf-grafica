@@ -15,7 +15,7 @@
     <summary aria-label="Menu">☰</summary>
     <nav>
       <a href="index.html">Home</a>
-      <a href="pedidos.html">Pedidos</a>
+      <a href="pedidos.html">Serviços</a>
       <a href="index.html#contato">Contato</a>
     </nav>
   </details>
@@ -30,3 +30,8 @@
 <script src="js/app.js"></script>
 </body>
 </html>
+<script>
+  addEventListener("scroll", () => {
+    document.querySelector("header").classList.toggle("rolou", scrollY > 20);
+  });
+</script>

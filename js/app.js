@@ -1,4 +1,17 @@
+// header transparente ao rolar a página
+const topo = document.querySelector("header");
+const aoRolar = () => topo?.classList.toggle("rolou", window.scrollY > 20);
+window.addEventListener("scroll", aoRolar, { passive: true });
+aoRolar();
+
 const WHATSAPP = "5541987074192";
+
+// serviços em que a arte já está inclusa na personalização
+const ARTE_INCLUSA = ["Etiqueta Escolar", "Xerox", "Apostilas"];
+
+const textoArte = p => ARTE_INCLUSA.includes(p.item)
+  ? ""
+  : p.arte && "Arte: " + p.arte;
 
 // Adesivos: preços para 50, 100, 150 e 200 unidades
 const QTD_ADESIVO = [50, 100, 150, 200];
@@ -17,23 +30,43 @@ const ADESIVOS = {
   }
 };
 
+// Apostilas: preço POR PÁGINA [a partir de, preto e branco, colorido]
+const APOSTILAS = [
+  [1, 1.50, 2.00],
+  [2, 0.75, 2.00],
+  [50, 0.50, 1.50],
+  [100, 0.30, 1.00],
+  [300, 0.25, 0.50],
+  [1000, 0.20, 0.45],
+  [5000, 0.15, 0.40]
+];
+
+// Etiqueta Escolar: opções com preço fechado
+const KITS = {
+  "Kit com nome: 50 etiquetas (33 pequenas, 9 médias e 8 grandes)": 25,
+  "2 kits de etiquetas (ideal para irmãos)": 46,
+  "Chaveiro com nome (1 unidade)": 8,
+  "3 chaveiros com nome": 21,
+  "Kit 50 etiquetas + 1 chaveiro": 29.90
+};
+
 // Outros itens: lote = quantidade que o preço cobre
 const PRECOS = {
-  "Cartões de Visita": { lote: 50, preco: { "Simples": 28, "Laminação Brilho": 38.90, "Laminação Holográfica": 44.90 } },
+  "Cartões de Visita": { lote: 100, preco: { "Simples": 28, "Laminação Brilho": 38.90, "Laminação Holográfica": 44.90 } },
   "Comandas": { lote: 1, unidade: "blocos", preco: { "Bloco colado": 8, "Numerado": 10 } },
-  "Encadernação": { lote: 1, preco: { "Espiral": 8, "Capa dura": 18 } },
+  "Apostilas": { lote: 1, unidade: "páginas" },
   "Etiquetas": { lote: 50, preco: 17.90 },
-  " Kit Etiqueta Escolar": { lote: 50, preco: 2600 },
+  "Etiqueta Escolar": { lote: 1, unidade: "kits ou conjuntos" },
   "Panfletos": { lote: 100, preco: { "Papel Monolúcido 90g": 24.90, "Papel Offset 75g": 19.90 } },
   "Receituário": { lote: 1, unidade: "blocos A5", preco: 20 },
   "Xerox": { lote: 1, unidade: "páginas", preco: { "Preto e branco": 0.50, "Colorido": 2 } }
 };
 
 const ACABAMENTOS = {
-  "Adesivos": ["Brilho", "Holográfico"],
+  "Adesivos": ["Brilho", "Fosco"],
   "Cartões de Visita": ["Simples", "Laminação Brilho", "Laminação Holográfica"],
   "Comandas": ["Bloco colado", "Numerado"],
-  "Encadernação": ["Espiral", "Capa dura"],
+  "Apostilas": ["Preto e branco", "Colorido"],
   "Etiquetas": ["Brilho", "Fosco"],
   "Etiqueta Escolar": ["Brilho"],
   "Panfletos": ["Papel Monolúcido 90g", "Papel Offset 75g"],
@@ -42,10 +75,19 @@ const ACABAMENTOS = {
 };
 
 const FOTOS = {
-  "Adesivos": "adesivos", "Cartões de Visita": "cartao", "Comandas": "comanda",
-  "Encadernação": "encadernacao", "Etiquetas": "etiquetas", "Etiqueta Escolar": "etiqueta-escolar",
+  "Adesivos": "adesivo", "Cartões de Visita": "cartao", "Comandas": "comanda",
+  "Apostilas": "apostila", "Etiquetas": "etiquetas", "Etiqueta Escolar": "etiqueta-escolar",
   "Panfletos": "panfletos", "Receituário": "receituario", "Xerox": "xerox"
 };
+
+// Panfletos monolúcido 90g, só frente: preços para 50, 100, 200 e 300 unidades
+const QTD_PANFLETO = [50, 100, 200, 300];
+const PANFLETOS = {
+  "7 × 10 cm": [15, 29, 52, 75],
+  "10 × 14 cm": [22.90, 32.90, 59.90, 85]
+};
+PRECOS["Panfletos"] = { lote: 50 };
+ACABAMENTOS["Panfletos"] = ["Papel Monolúcido 90g (só frente)"];
 
 const $ = id => document.getElementById(id);
 const criar = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -53,10 +95,28 @@ const reais = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL
 
 // null = sob consulta
 function valor(p) {
+  const base = valorBase(p);
+  // sem arte: + R$ 12,00 uma vez por item, se a arte não estiver inclusa
+  const cobraArte = p.arte === "Não tenho" && !ARTE_INCLUSA.includes(p.item);
+  return base === null ? null : base + (cobraArte ? 12 : 0);
+}
+
+function valorBase(p) {
   if (p.item === "Adesivos") {
     return ADESIVOS[p.material]?.[p.tamanho]?.[QTD_ADESIVO.indexOf(p.qtd)] ?? null;
   }
+  if (p.item === "Apostilas") {
+    const col = ["Preto e branco", "Colorido"].indexOf(p.acabamento) + 1;
+    const faixa = APOSTILAS.findLast(f => p.qtd >= f[0]);
+    if (!col || !faixa) return null;
+    return Math.round(p.qtd * faixa[col] * 100) / 100;
+  }
+  if (p.item === "Etiqueta Escolar") { return KITS[p.material] ? KITS[p.material] * p.qtd : null; }
+
+  if (p.item === "Panfletos") { return PANFLETOS[p.tamanho]?.[QTD_PANFLETO.indexOf(p.qtd)] ?? null; }
+
   const t = PRECOS[p.item];
+
   if (!t) return null;
   const v = typeof t.preco === "number" ? t.preco : t.preco[p.acabamento];
   return v === undefined ? null : (p.qtd / t.lote) * v;
@@ -64,6 +124,8 @@ function valor(p) {
 
 const valido = p => p.item === "Adesivos"
   ? Boolean(p.material && p.tamanho && p.qtd >= 50)
+  : p.item === "Apostilas"
+  ? p.qtd >= 1 && ACABAMENTOS[p.item].includes(p.acabamento)
   : valor(p) !== null && p.qtd % PRECOS[p.item].lote === 0;
 
 let pedido = [];
@@ -74,7 +136,7 @@ try {
 
 const textoValor = p => valor(p) === null ? "sob consulta" : reais(valor(p));
 const descrever = p =>
-  `${p.qtd} x ${p.item} (${[p.material, p.tamanho, p.acabamento].filter(Boolean).join(", ")}): ${textoValor(p)}`;
+  `${p.qtd} ${p.item === "Apostilas" ? "páginas -" : "x"} ${p.item} (${[p.material, p.tamanho, p.acabamento, textoArte(p)].filter(Boolean).join(", ")}): ${textoValor(p)}`;
 
 function textoTotal() {
   const soma = pedido.reduce((s, p) => s + (valor(p) ?? 0), 0);
@@ -87,14 +149,28 @@ function mostrar() {
   if (!$("lista")) return;
 
   $("lista").replaceChildren(...pedido.map((p, i) => {
-    const li = criar("li", { textContent: descrever(p) + " " });
-    const x = criar("button", { type: "button", textContent: "Remover" });
+    const li = criar("li", { className: "item" });
+    const foto = criar("img", { src: `img/${FOTOS[p.item]}.png`, alt: "" });
+
+    const detalhes = [p.material, p.tamanho, p.acabamento, textoArte(p)].filter(Boolean).join(" • ");
+    const texto = criar("div", {});
+    texto.append(
+      criar("b", { textContent: p.item }),
+      criar("span", { textContent: `Quantidade: ${p.qtd}` }),
+      criar("span", { textContent: detalhes }),
+      criar("strong", { textContent: textoValor(p) })
+    );
+
+    const x = criar("button", { type: "button", textContent: "✕", title: "Remover" });
+    x.setAttribute("aria-label", "Remover " + p.item);
     x.onclick = () => { pedido.splice(i, 1); mostrar(); };
-    li.append(x);
+
+    li.append(foto, texto, x);
     return li;
   }));
 
   $("lista").append(criar("li", {
+    className: "total",
     textContent: pedido.length
       ? `${textoTotal()} (valor final confirmado pela gráfica)`
       : "Nenhum item ainda."
@@ -122,6 +198,8 @@ function alternar(controle, visivel) {
 // pedidos.html: botão "Ver opções" em cada produto
 document.querySelectorAll("#servicos dl > div").forEach(card => {
   const nome = card.querySelector("dt").textContent.trim();
+  const foto = card.querySelector("img");
+  if (foto && FOTOS[nome]) foto.src = `img/${FOTOS[nome]}.png`;
   const dd = criar("dd", { className: "escolha" });
   dd.append(criar("a", { className: "btn", textContent: "Ver opções", href: "produto.html?item=" + encodeURIComponent(nome) }));
   card.append(dd);
@@ -178,10 +256,42 @@ document.querySelectorAll("#produto dl > div").forEach(card => {
     const titulo = lote > 1 ? `Quantidade (de ${lote} em ${lote})` : `Quantidade (${unidade || "unidades"})`;
     dd.append(campo(titulo, qtd));
     ler = () => ({ item, qtd: Number(qtd.value), acabamento: acab.value });
+    if (item === "Comandas") {
+      const medida = lista(["10 × 14 cm", "9,5 × 14 cm", "9 × 21 cm"], "Selecione o tamanho");
+      dd.prepend(campo("Tamanho", medida));
+      ler = () => ({ item, tamanho: medida.value, qtd: Number(qtd.value), acabamento: acab.value });
+    }
+    if (item === "Panfletos") {
+      const medida = lista(Object.keys(PANFLETOS), "Selecione o tamanho");
+      const unidades = lista(QTD_PANFLETO);
+      qtd.parentElement.remove();
+      dd.prepend(campo("Tamanho", medida), campo("Quantidade", unidades));
+      ler = () => ({ item, tamanho: medida.value, qtd: Number(unidades.value), acabamento: acab.value });
+    }
+    if (item === "Etiqueta Escolar") {
+      const kit = lista(Object.keys(KITS), "Selecione a opção");
+      const crianca = criar("input", { required: true, placeholder: "Ex.: Ana e Pedro", maxLength: 60 });
+      dd.prepend(campo("Opção", kit), campo("Nome para personalizar", crianca));
+      ler = () => ({
+        item,
+        material: kit.value,
+        tamanho: "Nome: " + crianca.value.trim(),
+        qtd: Number(qtd.value),
+        acabamento: acab.value
+      });
+    }
   }
 
   const botao = criar("button", { type: "button", className: "btn", textContent: "Adicionar ao pedido" });
-  dd.append(campo("Acabamento", acab), preco, botao);
+  dd.append(campo(item === "Apostilas" ? "Impressão" : "Acabamento", acab), preco, botao);
+  if (ARTE_INCLUSA.includes(item)) {
+    preco.before(criar("span", { textContent: "" }));
+  } else {
+    const arte = lista(["Tenho", "Não tenho"], "Selecione");
+    const semArte = ler;
+    ler = () => ({ ...semArte(), arte: arte.value });
+    preco.before(campo("Arte (se não tiver: + R$ 12,00)", arte));
+  }
   card.append(dd);
 
   const controles = () => [...dd.querySelectorAll("input, select")];

@@ -12,14 +12,13 @@
 </head>
 
 <body>
-    <div class="bar"><i></i><i></i><i></i><i></i></div>
     <header>
         <b style="text-transform: uppercase;">Iron Wolf Gráfica</b>
         <details class="menu">
             <summary aria-label="Menu">☰</summary>
             <nav>
                 <a href="index.html">Home</a>
-                <a href="pedidos.html">Pedidos</a>
+                <a href="pedidos.html">Serviços</a>
                 <a href="index.html#contato">Contato</a>
             </nav>
         </details>
@@ -44,15 +43,11 @@
                 <dd>Para bares, restaurantes e lanchonetes.</dd>
             </div>
             <div>
-                <dt>Encadernação</dt>
-                <dd><img src="img/encadernacao.png" alt="Encadernação" loading="lazy"></dd>
+                <dt>Apostilas</dt>
+                <dd><img src="img/apostila.png" alt="Apostilas" loading="lazy"></dd>
                 <dd>Apostilas, trabalhos e documentos.</dd>
             </div>
-            <div>
-                <dt>Etiquetas</dt>
-                <dd><img src="img/etiquetas.png" alt="Etiquetas" loading="lazy"></dd>
-                <dd>Para identificar e apresentar seus produtos.</dd>
-            </div>
+         
             <div>
                 <dt>Etiqueta Escolar</dt>
                 <dd><img src="img/etiqueta-escolar.png" alt="Etiqueta Escolar" loading="lazy"></dd>
@@ -90,14 +85,19 @@
         <h2>Contato</h2>
         <p><a href="https://wa.me/5541987074192" target="_blank">WhatsApp: (41) 98707-4192</a></p>
         <p> <a href="https://www.instagram.com/ironwolf.grafica" target="_blank">Instagram: @ironwolf.grafica</a></p>
-        <p>Segunda a sexta: 8h às 18h</p>
+       
     </section>
     <footer>
-        <p><b>Iron Wolf Gráfica</b><br>Endereço: R. Aleixo Grebos, 341 - CIC<br>Atendimento: segunda a sexta, 8h às 18h</p>
+        <p><b>Iron Wolf Gráfica</b><br>Endereço: R. Aleixo Grebos, 341 - CIC<br></p>
     </footer>
-    <div class="bar"><i></i><i></i><i></i><i></i></div>
+  
 
     <script src="js/app.js"></script>
 </body>
 
 </html>
+<script>
+  addEventListener("scroll", () => {
+    document.querySelector("header").classList.toggle("rolou", scrollY > 20);
+  });
+</script>

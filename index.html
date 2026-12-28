@@ -19,7 +19,7 @@
       <summary aria-label="Menu">☰</summary>
       <nav>
         <a href="index.html">Home</a>
-        <a href="pedidos.html">Pedidos</a>
+        <a href="pedidos.html">Serviços</a>
         <a href="index.html#contato">Contato</a>
       </nav>
     </details>
@@ -37,7 +37,7 @@
   <section>
     <h2 class="centro">Mais pedidos</h2>
     <div class="destaques">
-      <a href="produto.html?item=Adesivos"><img src="img/adesivos.png" alt=""><b>Adesivos</b><span>50 un a partir de R$
+      <a href="produto.html?item=Adesivos"><img src="img/adesivo.png" alt=""><b>Adesivos</b><span>50 un a partir de R$
           14,90</span></a>
       <a href="produto.html?item=Cart%C3%B5es%20de%20Visita"><img src="img/cartao.png" alt=""><b>Cartões de
           Visita</b><span>100 un a partir de R$ 28,00</span></a>
@@ -46,15 +46,6 @@
           
     </div>
     <p class="centro"><a class="btn" href="pedidos.html">Ver todos os produtos</a></p>
-  </section>
-
-  <section class="faixa">
-    <h2 class="centro">Como funciona</h2>
-    <ol class="passos">
-      <li><b>Escolha</b>Selecione o produto, a quantidade e o acabamento.</li>
-      <li><b>Envie</b>Mande o pedido pelo WhatsApp com sua arte ou ideia.</li>
-      <li><b>Confirme</b>Combinamos o valor final e o prazo antes de produzir.</li>
-    </ol>
   </section>
 
   <section id="trabalhos">
@@ -73,7 +64,14 @@
       <img src="img/3826bc89-5d2c-4bc4-958c-6ed78987b4f7.png" alt="Trabalho 4" loading="lazy">
     </div>
   </section>
-
+  <section class="faixa">
+    <h2 class="centro">Como funciona</h2>
+    <ol class="passos">
+      <li><b>Escolha</b>Selecione o produto, a quantidade e o acabamento.</li>
+      <li><b>Envie</b>Mande o pedido pelo WhatsApp com sua arte ou ideia.</li>
+      <li><b>Confirme</b>Combinamos o valor final e o prazo antes de produzir.</li>
+    </ol>
+  </section>
   <section id="contato">
     <h2 class="centro">Fale com a gente</h2>
     <div class="colunas">
@@ -81,7 +79,7 @@
         <p><b>WhatsApp</b><br><a href="https://wa.me/5541987074192">(41) 98707-4192</a></p>
         <p><b>Instagram</b><br><a href="https://www.instagram.com/ironwolf.grafica">@ironwolf.grafica</a></p>
         <p><b>Endereço</b><br>R. Aleixo Grebos, 341 - CIC</p>
-        <p><b>Atendimento</b><br></p>
+      
       </div>
       <form id="form-contato">
         <label>Seu nome<input id="contato-nome" required></label>
@@ -100,3 +98,8 @@
 </body>
 
 </html>
+<script>
+  addEventListener("scroll", () => {
+    document.querySelector("header").classList.toggle("rolou", scrollY > 20);
+  });
+</script>
