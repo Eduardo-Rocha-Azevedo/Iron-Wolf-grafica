@@ -22,10 +22,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--chumbo);
-  font:
-    400 1.05rem/1.55 Archivo,
-    Arial,
-    sans-serif;
+  font: 400 1.05rem/1.55 Archivo, Arial, sans-serif;
 }
 a {
   color: inherit;
@@ -53,6 +50,7 @@ header {
   color: var(--dourado);
   border-bottom: 4px solid var(--dourado);
   z-index: 1000;
+  transition: background-color 0.3s;
 }
 header b {
   font-weight: 900;
@@ -61,14 +59,10 @@ header b {
 header :focus-visible {
   outline-color: #fff;
 }
-
-header {
-  transition: background-color 0.3s;
-}
 header.rolou {
   background: rgb(6 22 46 / 70%); /* o seu azul, com 70% de opacidade */
   backdrop-filter: blur(6px);
-  border-bottom-color: var(--dourado / 65%);
+  border-bottom-color: rgb(255 200 55 / 65%);
 }
 footer {
   padding: 1.25rem 1.25rem 5rem;
@@ -96,10 +90,7 @@ footer {
   border-radius: 999px;
   background: var(--dourado);
   color: var(--chumbo);
-  font:
-    700 1rem Archivo,
-    Arial,
-    sans-serif;
+  font: 700 1rem Archivo, Arial, sans-serif;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
@@ -109,20 +100,14 @@ footer {
 }
 h1 {
   margin: 0 0 1rem;
-  font:
-    900 clamp(2.6rem, 8vw, 5.2rem)/0.95 Archivo,
-    Arial,
-    sans-serif;
+  font: 900 clamp(2.6rem, 8vw, 5.2rem)/0.95 Archivo, Arial, sans-serif;
   font-stretch: 80%;
 }
 h2 {
   margin: 0 0 1.5rem;
   padding-bottom: 0.4rem;
   border-bottom: 3px solid var(--dourado);
-  font:
-    900 2rem/1.1 Archivo,
-    Arial,
-    sans-serif;
+  font: 900 2rem/1.1 Archivo, Arial, sans-serif;
 }
 h2.centro {
   width: fit-content;
@@ -279,7 +264,7 @@ dl {
   gap: 1rem;
   margin: 0;
 }
-dl div {
+dl > div {
   display: flex;
   flex-direction: column;
   padding: 1rem;
@@ -287,7 +272,7 @@ dl div {
   border-radius: 12px;
   text-align: center;
 }
-dl div:hover {
+dl > div:hover {
   border-color: var(--dourado);
   box-shadow: 0 4px 16px #0002;
 }
@@ -316,13 +301,6 @@ dd img,
   margin-top: auto;
   padding-top: 0.8rem;
   text-align: left;
-}
-#lista {
-  max-width: 34rem;
-  padding-left: 1.2rem;
-}
-#lista li {
-  margin-bottom: 0.5rem;
 }
 form {
   display: grid;
@@ -390,6 +368,46 @@ textarea {
 }
 #produto > p {
   text-align: center;
+}
+
+/* Mini carrossel */
+.miniaturas {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.miniaturas button {
+  flex: 0 0 auto;
+  cursor: pointer;
+  background: #fff;
+}
+.miniaturas .mini {
+  width: 64px;
+  height: 64px;
+  padding: 3px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+}
+.miniaturas .mini.ativa {
+  border-color: var(--chumbo);
+}
+#produto .miniaturas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.miniaturas .seta {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-left: auto;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  font-size: 22px;
+  color: var(--chumbo);
 }
 
 @media (max-width: 700px) {
@@ -468,22 +486,78 @@ textarea {
 }
 
 /* Seu pedido: cartões com miniatura */
-#lista { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .8rem; }
+#lista {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
 #lista li.item {
-  display: grid; grid-template-columns: 72px 1fr auto; gap: .9rem; align-items: center;
-  padding: .8rem; background: #fff; color: #1b1f2a;
-  border: 1px solid #e3e3e3; border-left: 5px solid #d4af37; border-radius: 14px;
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.8rem;
+  background: #fff;
+  color: #1b1f2a;
+  border: 1px solid #e3e3e3;
+  border-left: 5px solid #d4af37;
+  border-radius: 14px;
   box-shadow: 0 4px 14px #0000001a;
 }
-#lista .item img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
-#lista .item div { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
-#lista .item span { font-size: .85rem; color: #5b6070; }
-#lista .item strong { color: #1b1f2a; font-size: 1.05rem; }
+#lista .item img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+#lista .item div {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#lista .item span {
+  font-size: 0.85rem;
+  color: #5b6070;
+}
+#lista .item strong {
+  color: #1b1f2a;
+  font-size: 1.05rem;
+}
 #lista .item button {
-  width: 2.2rem; height: 2.2rem; margin: 0; padding: 0; cursor: pointer;
-  border: 0; border-radius: 50%; background: #fdeaea; color: #b42318;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+  background: #fdeaea;
+  color: #b42318;
 }
 #lista li.total {
-  padding: 1rem; border-radius: 14px; background: #1b1f2a; color: #fff;
-  text-align: center; font-weight: 700;
+  padding: 1rem;
+  border-radius: 14px;
+  background: #1b1f2a;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
 }
+
+/* agendas e miolo inteiros, sem cortar */
+#produto dd:not(.escolha) > img {
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #fff;
+}
+#produto .miniaturas img {
+  object-fit: contain;
+}
+
+#produto dd:not(.escolha) > img { cursor: zoom-in; }
+.zoom { padding: 0; border: 0; border-radius: 12px; background: #fff; cursor: zoom-out; }
+.zoom::backdrop { background: #000c; }
+.zoom img { display: block; width: 90vmin; height: 90vmin; object-fit: contain; }
