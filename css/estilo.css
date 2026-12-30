@@ -561,3 +561,17 @@ textarea {
 .zoom { padding: 0; border: 0; border-radius: 12px; background: #fff; cursor: zoom-out; }
 .zoom::backdrop { background: #000c; }
 .zoom img { display: block; width: 90vmin; height: 90vmin; object-fit: contain; }
+
+/* Mini carrossel */
+#produto .miniaturas { display: flex; flex-direction: row; align-items: center; gap: 8px; margin-top: 8px; padding: 0; border: 0; box-shadow: none; }
+#produto .miniaturas button { flex: 0 0 auto; cursor: pointer; background: #fff; }
+#produto .miniaturas .mini { width: 64px; height: 64px; padding: 3px; border: 2px solid #ddd; border-radius: 8px; }
+#produto .miniaturas .mini.ativa { border-color: #423f40; }
+#produto .miniaturas img { width: 100%; height: 100%; object-fit: contain; }
+#produto .miniaturas .seta { width: 36px; height: 36px; padding: 0; margin-left: auto; border: 1px solid #ddd; border-radius: 50%; font-size: 22px; color: #423f40; }
+
+/* Fotos inteiras e zoom */
+#produto dd:not(.escolha) > img { aspect-ratio: 1; object-fit: contain; background: #fff; cursor: zoom-in; }
+.zoom { padding: 0; border: 0; border-radius: 12px; background: #fff; cursor: zoom-out; }
+.zoom::backdrop { background: #000c; }
+.zoom img { display: block; width: 90vmin; height: 90vmin; object-fit: contain; }
