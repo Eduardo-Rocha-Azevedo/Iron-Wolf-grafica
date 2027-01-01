@@ -39,15 +39,9 @@
                 <dd><img src="img/agenda-design.png" alt="Agenda Design" loading="lazy"></dd>
                 <dd>Agenda 2027 em 8 tipos. A partir de R$ 65,00.</dd>
             </div>
-            <!--
-            <div>
-                <dt>Agenda Comercial Modelo</dt>
-                <dd><img src="img/agenda-modelo.png" alt="Agenda Modelo" loading="lazy"></dd>
-                <dd>Agenda 2027 em 10 cores. A partir de R$ 65,00.</dd>
-            </div>-->
             <div>
                 <dt>Adesivos</dt>
-                <dd><img src="img/adesivos.png" alt="Adesivos" loading="lazy"></dd>
+                <dd><img src="img/adesivo.png" alt="Adesivos" loading="lazy"></dd>
                 <dd>Para produtos, embalagens e divulgação.</dd>
             </div>
             <div>
@@ -65,9 +59,9 @@
                 <dd><img src="img/apostila.png" alt="Apostilas" loading="lazy"></dd>
                 <dd>Apostilas, trabalhos e documentos.</dd>
             </div>
-
+            
             <div>
-                <dt>Etiqueta Escolar</dt>
+                <dt>Etiquetas Escolares</dt>
                 <dd><img src="img/etiqueta-escolar.png" alt="Etiqueta Escolar" loading="lazy"></dd>
                 <dd>Cadernos e materiais com o nome do aluno.</dd>
             </div>
@@ -94,28 +88,27 @@
         <ul id="lista"></ul>
         <form id="f">
             <label>Seu nome<input id="nome" required></label>
-            <label>Observações (tamanho, prazo)<textarea id="det" rows="3"></textarea></label>
+            <label>Observações (tamanho, prazo)<textarea id="det" rows="3" placeholder="Detalhes sobre o pedido..."></textarea></label>
             <button class="btn">Enviar pelo WhatsApp</button>
             <p id="aviso" role="status"></p>
         </form>
     </section>
-    <section id="contato">
-        <h2>Contato</h2>
-        <p><a href="https://wa.me/5541987074192" target="_blank">WhatsApp: (41) 98707-4192</a></p>
-        <p> <a href="https://www.instagram.com/ironwolf.grafica" target="_blank">Instagram: @ironwolf.grafica</a></p>
-
-    </section>
-    <footer>
-        <p><b>Iron Wolf Gráfica</b><br>Endereço: R. Aleixo Grebos, 341 - CIC<br></p>
-    </footer>
-
-
-    <script src="js/app.js"></script>
+    
+   <footer>
+    
+    <p><b>Iron Wolf Gráfica</b><br>R. Aleixo Grebos, 341 - CIC</p>
+    <div class="horario">
+  <b>Horário de funcionamento</b>
+  <p>
+    Segunda a sexta: 10h às 19h<br>
+    Sábado: 10h às 18h30<br>
+    Domingo: fechado
+  </p>
+</div>
+  </footer>
+  <a class="btn zap" href="https://wa.me/5541987074192">WhatsApp</a>
+ 
 </body>
 
 </html>
-<script>
-    addEventListener("scroll", () => {
-        document.querySelector("header").classList.toggle("rolou", scrollY > 20);
-    });
-</script>
+<script src="js/app.js"></script>

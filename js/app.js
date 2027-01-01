@@ -6,8 +6,9 @@ aoRolar();
 
 const WHATSAPP = "5541987074192";
 
+
 // serviços em que a arte já está inclusa (as agendas entram mais abaixo)
-const ARTE_INCLUSA = ["Etiqueta Escolar", "Xerox", "Apostilas"];
+const ARTE_INCLUSA = ["Etiquetas Escolares", "Xerox", "Apostilas"];
 
 const textoArte = (p) =>
   ARTE_INCLUSA.includes(p.item) ? "" : p.arte && "Arte: " + p.arte;
@@ -40,13 +41,15 @@ const APOSTILAS = [
   [5000, 0.15, 0.4],
 ];
 
-// Etiqueta Escolar: opções com preço fechado
+// Etiquetas Escolares: opções com preço fechado
 const KITS = {
-  "Kit com nome: 50 etiquetas (33 pequenas, 9 médias e 8 grandes)": 25,
-  "2 kits de etiquetas (ideal para irmãos)": 46,
-  "Chaveiro com nome (1 unidade)": 8,
-  "3 chaveiros com nome": 21,
-  "Kit 50 etiquetas + 1 chaveiro": 29.9,
+  "Básico: 50 etiquetas (33 P, 9 M, 8 G)": 29.9,
+  "Médio: 80 etiquetas (55 P, 17 M, 8 G)": 39.9,
+  "Premium: 100 etiquetas (68 P, 24 M, 8 G)": 49.9,
+  "Kit 3 chaveiros personalizados (G, M e P)": 19.9,
+  "Chaveiro avulso G": 9.9,
+  "Chaveiro avulso M": 7.9,
+  "Chaveiro avulso P": 6.9,
 };
 
 // Agendas: [nome do item, nome do arquivo, quantidade de modelos, como chamar cada um]
@@ -92,7 +95,7 @@ const PRECOS = {
   },
   Apostilas: { lote: 1, unidade: "páginas" },
   Etiquetas: { lote: 50, preco: 17.9 },
-  "Etiqueta Escolar": { lote: 1, unidade: "kits ou conjuntos" },
+  "Etiquetas Escolares": { lote: 1, unidade: "kits ou conjuntos" },
   Panfletos: { lote: 50 },
   Receituário: { lote: 1, unidade: "blocos A5", preco: 20 },
   Xerox: {
@@ -108,7 +111,7 @@ const ACABAMENTOS = {
   Comandas: ["Bloco colado", "Numerado"],
   Apostilas: ["Preto e branco", "Colorido"],
   Etiquetas: ["Brilho", "Fosco"],
-  "Etiqueta Escolar": ["Brilho"],
+  "Etiquetas Escolares": ["Brilho"],
   Panfletos: ["Papel Monolúcido 90g (só frente)"],
   Receituário: ["Bloco colado"],
   Xerox: ["Preto e branco", "Colorido"],
@@ -120,7 +123,7 @@ const FOTOS = {
   Comandas: "comanda",
   Apostilas: "apostila",
   Etiquetas: "etiquetas",
-  "Etiqueta Escolar": "etiqueta-escolar",
+  "Etiquetas Escolares": "etiqueta-escolar",
   Panfletos: "panfletos",
   Receituário: "receituario",
   Xerox: "xerox",
@@ -169,7 +172,7 @@ function valorBase(p) {
     const v = AGENDA_PRECOS[p.miolo]?.[p.acabamento];
     return v === undefined ? null : v * p.qtd;
   }
-  if (p.item === "Etiqueta Escolar")
+  if (p.item === "Etiquetas Escolares")
     return KITS[p.material] ? KITS[p.material] * p.qtd : null;
   if (p.item === "Panfletos")
     return PANFLETOS[p.tamanho]?.[QTD_PANFLETO.indexOf(p.qtd)] ?? null;
@@ -275,6 +278,7 @@ function alternar(controle, visivel) {
   controle.disabled = !visivel;
   controle.parentElement.style.display = visivel ? "" : "none";
 }
+
 // mini carrossel: miniaturas e seta embaixo da foto principal
 function carrossel(principal) {
   const caixa = criar("div", { className: "miniaturas" });
@@ -311,6 +315,7 @@ function carrossel(principal) {
     ver(novas[0]);
   };
 }
+
 // pedidos.html: botão "Ver opções" em cada produto
 document.querySelectorAll("#servicos dl > div").forEach((card) => {
   const nome = card.querySelector("dt").textContent.trim();
@@ -329,7 +334,8 @@ document.querySelectorAll("#servicos dl > div").forEach((card) => {
 
 // produto.html: nome e foto do item escolhido
 if ($("produto")) {
-  const nome = new URLSearchParams(location.search).get("item");
+  let nome = new URLSearchParams(location.search).get("item");
+  if (nome === "Etiqueta Escolar") nome = "Etiquetas Escolares";
   const titulo = document.querySelector("#produto dt");
   const foto = document.querySelector("#produto img");
   if (FOTOS[nome]) {
@@ -432,7 +438,7 @@ document.querySelectorAll("#produto dl > div").forEach((card) => {
         acabamento: acab.value,
       });
     }
-    if (item === "Etiqueta Escolar") {
+    if (item === "Etiquetas Escolares") {
       const kit = lista(Object.keys(KITS), "Selecione a opção");
       const crianca = criar("input", {
         required: true,
@@ -448,8 +454,8 @@ document.querySelectorAll("#produto dl > div").forEach((card) => {
         acabamento: acab.value,
       });
     }
-        if (NOMES_AGENDA.includes(item)) {
-      const [, arquivo, , tipo] = COLECOES.find(c => c[0] === item);
+    if (NOMES_AGENDA.includes(item)) {
+      const [, arquivo, , tipo] = COLECOES.find((c) => c[0] === item);
       const modelo = lista([], tipo === "Cor" ? "Selecione a cor" : "Selecione o tipo");
       for (const [nome, m] of Object.entries(AGENDAS)) {
         if (m.colecao === item) modelo.append(criar("option", { value: nome, textContent: m.rotulo }));
@@ -458,7 +464,8 @@ document.querySelectorAll("#produto dl > div").forEach((card) => {
       dd.prepend(campo(tipo, modelo), campo("Miolo", miolo));
 
       const trocar = carrossel(card.querySelector("img"));
-      const fotosDe = capa => [capa, `${arquivo}-miolo`, `${arquivo}-mesa`].map(f => `img/${f}.png`);
+      const fotosDe = (capa) =>
+        [capa, `${arquivo}-miolo`, `${arquivo}-mesa`].map((f) => `img/${f}.png`);
       trocar(fotosDe(FOTOS[item]));
       modelo.addEventListener("change", () =>
         trocar(fotosDe(AGENDAS[modelo.value]?.foto ?? FOTOS[item])));
@@ -469,7 +476,7 @@ document.querySelectorAll("#produto dl > div").forEach((card) => {
         miolo: miolo.value,
         tamanho: `A5, capa dura, espiral, ${miolo.value}`,
         qtd: Number(qtd.value),
-        acabamento: acab.value
+        acabamento: acab.value,
       });
     }
   }
@@ -533,7 +540,7 @@ zoom.append(zoomImg);
 document.body.append(zoom);
 zoom.onclick = () => zoom.close();
 
-document.addEventListener("click", e => {
+document.addEventListener("click", (e) => {
   if (!e.target.matches("#produto dd:not(.escolha) > img")) return;
   zoomImg.src = e.target.src;
   zoomImg.alt = e.target.alt;
@@ -541,3 +548,4 @@ document.addEventListener("click", e => {
 });
 
 mostrar();
+

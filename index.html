@@ -12,6 +12,7 @@
   <link rel="icon" href="img/2808e3d5-d7f2-46c4-b702-0ae8797ff42b.ico" type="image/x-icon">
 </head>
 
+<script src="js/app.js"></script>
 <body>
   <header>
     <b>IRON WOLF GRÁFICA</b>
@@ -31,7 +32,7 @@
       <p>Impressos para sua empresa, seu evento e a escola. Escolha, veja o preço e peça pelo WhatsApp.</p>
       <a class="btn" href="pedidos.html">Fazer pedido</a>
     </div>
-    <div class="inks" aria-hidden="true"><i></i><i></i><i></i></div>
+    <img class="mascote" src="img/mascote.webp" alt="Mascote da Iron Wolf Gráfica" width="700" height="700">
   </section>
 
   <section>
@@ -66,6 +67,9 @@
       <img src="img/3826bc89-5d2c-4bc4-958c-6ed78987b4f7.png" alt="Trabalho 4" loading="lazy">
     </div>
   </section>
+  <section id="avaliacoes">
+  <a href="LINK_DO_SEU_PERFIL" target="_blank">Ver todas as avaliações no Google</a>
+</section>
   <section class="faixa">
     <h2 class="centro">Como funciona</h2>
     <ol class="passos">
@@ -91,17 +95,57 @@
       </form>
     </div>
   </section>
+<section id="endereco">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3602.177758369027!2d-49.341316299999995!3d-25.465739199999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce341c7dd257d%3A0x273e709ddfa50ae!2sIron%20Wolf%20Gr%C3%A1fica!5e0!3m2!1spt-BR!2sbr!4v1798687139844!5m2!1spt-BR!2sbr"
+    title="Localização da Iron Wolf Gráfica" loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+  <div class="cartao">
+    <div class="cartao-arte">
+      <h2>Passe na Iron Wolf</h2>
+      <address>
+        R. Aleixo Grebos, 341<br>
+        CIC, Curitiba - PR
+      </address>
+      <p>Retire seu pedido ou receba em até 1,5 km.</p>
+      <a class="btn" target="_blank" rel="noopener"
+         href="https://www.google.com/maps/search/?api=1&query=Iron+Wolf+Gráfica+Curitiba">
+        Como chegar
+      </a>
+    </div>
+  </div>
+</section>
 
   <footer>
     <p><b>Iron Wolf Gráfica</b><br>R. Aleixo Grebos, 341 - CIC</p>
+    <div class="horario">
+  <b>Horário de funcionamento</b>
+  <p>
+    Segunda a sexta: 10h às 19h<br>
+    Sábado: 10h às 18h30<br>
+    Domingo: fechado
+  </p>
+</div>
   </footer>
   <a class="btn zap" href="https://wa.me/5541987074192">WhatsApp</a>
-  <script src="js/contato.js"></script>
 </body>
 
 </html>
-<script>
-  addEventListener("scroll", () => {
-    document.querySelector("header").classList.toggle("rolou", scrollY > 20);
-  });
-</script>
+
+
+<a class="btn zap" href="https://wa.me/5541987074192">WhatsApp</a>
+  <script src="js/app.js?v=3"></script>
+  <script>
+    document.getElementById("form-contato").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("contato-nome").value;
+      const duvida = document.getElementById("contato-duvida").value;
+      const msg = `Olá! Sou ${nome}.\n\nMinha dúvida: ${duvida}`;
+      window.location.href =
+        "https://wa.me/5541987074192?text=" + encodeURIComponent(msg);
+    });
+  </script>
+</body>
+
+</html>
