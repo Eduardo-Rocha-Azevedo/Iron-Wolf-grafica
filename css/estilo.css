@@ -128,7 +128,7 @@ p.centro { margin-top: 2rem; text-align: center; }
 .hero p { max-width: 32rem; font-size: 1.25rem; }
 .hero .btn { padding: 1rem 2rem; box-shadow: 0 8px 24px var(--dourado); }
 .mascote {
-  width: min(100%, 380px);
+  width: min(80%, 380px);
   height: auto;
   align-self: end;
   justify-self: center;
